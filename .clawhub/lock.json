@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "skills": {
+    "openclaw-workspace": {
+      "version": "1.0.0",
+      "installedAt": 1773918540890
+    },
+    "cn-web-search": {
+      "version": "0.9.0",
+      "installedAt": 1773935022776
+    },
+    "create-agent": {
+      "version": "1.0.0",
+      "installedAt": 1773938488420
+    },
+    "add-agent": {
+      "version": "1.0.0",
+      "installedAt": 1773938489945
+    }
+  }
+}
