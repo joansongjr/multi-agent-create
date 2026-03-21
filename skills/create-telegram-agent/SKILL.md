@@ -1,18 +1,12 @@
 ---
 name: new-agent
-description: Create new OpenClaw agents and connect them to messaging channels (Telegram, Discord, Slack, Feishu, WhatsApp, Signal, Google Chat). Includes workspace scaffolding and channel configuration guide.
+description: Create new OpenClaw agents and connect them to messaging channels (Telegram, Discord, Slack, Feishu, WhatsApp, Signal, Google Chat). Guided interactive workflow with workspace scaffolding and channel configuration.
 tags:
   - new-agent
   - create-agent
   - multi-agent
   - add-agent
   - bot-setup
-  - telegram-bot
-  - discord-bot
-  - slack-bot
-  - feishu-bot
-  - whatsapp-bot
-  - signal-bot
 ---
 
 # New Agent
@@ -42,89 +36,21 @@ Prompt the user:
 > Supported channels:
 > | # | Channel | Description |
 > |---|---------|-------------|
-> | 1 | **Telegram** | Telegram Bot |
-> | 2 | **Discord** | Discord Bot |
-> | 3 | **Slack** | Slack App |
-> | 4 | **Feishu / Lark** | 飞书 / Lark Bot |
-> | 5 | **WhatsApp** | WhatsApp (QR scan) |
-> | 6 | **Signal** | Signal (QR scan) |
-> | 7 | **Google Chat** | Google Workspace Bot |
+> | 1 | Telegram | Telegram Bot |
+> | 2 | Discord | Discord Bot |
+> | 3 | Slack | Slack App |
+> | 4 | Feishu / Lark | 飞书 / Lark Bot |
+> | 5 | WhatsApp | WhatsApp (QR scan) |
+> | 6 | Signal | Signal (QR scan) |
+> | 7 | Google Chat | Google Workspace Bot |
 >
 > Reply with the agent name and channel number (or name), e.g. "Luna, Telegram"
 
 Wait for the user's reply before proceeding.
 
-### Step 2: Guide Credential Setup (per channel)
+### Step 2: Guide Credential Setup
 
-Based on the user's chosen channel, provide the specific credential instructions:
-
-#### Telegram
-> 🔑 **Get your Telegram Bot Token:**
-> 1. Open Telegram and search for **@BotFather**
-> 2. Send `/newbot` and follow the prompts to name your bot
-> 3. BotFather will give you a **Bot Token** like `123456789:ABCdefGHI...`
-> 4. Paste that token here
-
-Required: `botToken`
-
-#### Discord
-> 🔑 **Get your Discord Bot Token:**
-> 1. Go to [Discord Developer Portal](https://discord.com/developers/applications)
-> 2. Click **New Application** → name it → go to **Bot** tab
-> 3. Click **Reset Token** and copy the token
-> 4. Under **Privileged Gateway Intents**, enable **Message Content Intent**
-> 5. Paste the token here
-
-Required: `token`
-
-#### Slack
-> 🔑 **Get your Slack App credentials:**
-> 1. Go to [Slack API](https://api.slack.com/apps) → **Create New App**
-> 2. Enable **Socket Mode** → copy the **App-Level Token** (starts with `xapp-`)
-> 3. Go to **OAuth & Permissions** → install to workspace → copy the **Bot Token** (starts with `xoxb-`)
-> 4. Paste both tokens here
-
-Required: `appToken`, `botToken`
-
-#### Feishu / Lark
-> 🔑 **获取飞书机器人凭证：**
-> 1. 打开 [飞书开放平台](https://open.feishu.cn/) → **创建企业自建应用**
-> 2. 在应用的 **凭证与基本信息** 页面找到 **App ID** 和 **App Secret**
-> 3. 在 **机器人** 功能页启用机器人能力
-> 4. 把 App ID 和 App Secret 发给我
->
-> For **Lark** (international): same steps at [Lark Developer](https://open.larksuite.com/)
-
-Required: `appId`, `appSecret` (add `"domain": "lark"` for Lark international)
-
-#### WhatsApp
-> 📱 **WhatsApp uses QR code login:**
-> 1. I'll run the login command for you
-> 2. A QR code will appear — scan it with your WhatsApp app
-> 3. That's it!
->
-> Ready? Just say "go" and I'll start the QR scan.
-
-Action: run `openclaw channels login --channel whatsapp --account {name}`
-
-#### Signal
-> 📱 **Signal uses QR code login:**
-> 1. I'll run the login command for you
-> 2. A QR code will appear — scan it with your Signal app (Settings → Linked Devices)
-> 3. That's it!
->
-> Ready? Just say "go" and I'll start the QR scan.
-
-Action: run `openclaw channels login --channel signal --account {name}`
-
-#### Google Chat
-> 🔑 **Get your Google Chat Service Account:**
-> 1. Go to [Google Cloud Console](https://console.cloud.google.com/) → create/select a project
-> 2. Enable the **Google Chat API**
-> 3. Create a **Service Account** → download the JSON key file
-> 4. Send me the path to the JSON file on this server
-
-Required: `serviceAccountPath`
+Based on the user's chosen channel, **read** `references/channel-setup.md` and provide the corresponding credential instructions.
 
 Wait for the user to provide credentials before proceeding.
 
@@ -151,32 +77,7 @@ openclaw agents add {name}-agent
 
 ### Step 5: Configure Channel
 
-Add account entry and binding to the gateway config.
-
-**Binding format (all channels):**
-```json
-{
-  "agentId": "{name}-agent",
-  "match": {
-    "channel": "{channel}",
-    "accountId": "{name}"
-  }
-}
-```
-
-> Use `accountId` in the match block — not `account`.
-
-**Channel account config reference:**
-
-| Channel | Config Path | Required Fields |
-|---------|------------|-----------------|
-| Telegram | `channels.telegram.accounts.{name}` | `botToken` |
-| Discord | `channels.discord.accounts.{name}` | `token` |
-| Slack | `channels.slack.accounts.{name}` | `mode: "socket"`, `appToken`, `botToken` |
-| Feishu | `channels.feishu.accounts.{name}` | `appId`, `appSecret` |
-| WhatsApp | `channels.whatsapp.accounts.{name}` | QR scan via CLI |
-| Signal | `channels.signal.accounts.{name}` | QR scan via CLI |
-| Google Chat | `channels.googlechat.accounts.{name}` | `serviceAccountPath` |
+Read `references/channel-setup.md` for the binding format and channel-specific config fields. Add the account entry and binding to the gateway config.
 
 ### Step 6: Verify & Restart
 
@@ -188,7 +89,7 @@ openclaw channels status --probe
 
 ### Step 7: Pairing
 
-For DM-based channels, the owner sends `/start` (or first message) to the bot, then approves:
+For DM-based channels, the owner sends the first message to the bot, then approves:
 
 ```bash
 openclaw pairing approve {channel} {CODE}
@@ -198,13 +99,13 @@ Report completion:
 > ✅ Agent **{name}** is live on **{channel}**!
 >
 > - Workspace: `~/.openclaw/workspace-groups/{name}/`
-> - All agents share your existing model API keys — no extra keys needed
+> - All agents share your existing model credentials — no extra setup needed
 > - Add more channels anytime by running this skill again
 
 ---
 
 ## Notes
 
-- All agents share existing model credentials — no extra API keys needed
+- All agents share existing model credentials — no extra setup needed
 - One channel is enough to bring an agent online
 - Add more channels later by repeating the workflow
