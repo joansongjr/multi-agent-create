@@ -9,15 +9,15 @@ Create a new OpenClaw agent and connect it to any messaging channel — with an 
 
 ## Supported Channels
 
-| Channel | Credentials Needed |
-|---------|-------------------|
-| **Telegram** | Bot Token (from [@BotFather](https://t.me/BotFather)) |
-| **Discord** | Bot Token (from [Developer Portal](https://discord.com/developers/applications)) |
-| **Slack** | App Token + Bot Token (from [Slack API](https://api.slack.com/apps)) |
-| **Feishu / Lark** | App ID + App Secret (from [飞书开放平台](https://open.feishu.cn/)) |
+| Channel | How to Connect |
+|---------|---------------|
+| **Telegram** | Create a bot via @BotFather |
+| **Discord** | Create an app in Developer Portal |
+| **Slack** | Create an app with Socket Mode |
+| **Feishu / Lark** | Create an app in the Open Platform |
 | **WhatsApp** | QR code scan |
 | **Signal** | QR code scan |
-| **Google Chat** | Service Account JSON |
+| **Google Chat** | Service account setup |
 
 ## How It Works
 
@@ -27,12 +27,12 @@ Just tell your agent:
 The skill guides you step by step:
 
 1. 🤖 **Pick a name & channel** — Choose from 7 supported platforms
-2. 🔑 **Get credentials** — Platform-specific instructions (where to go, what to click)
+2. 🔑 **Get credentials** — Platform-specific instructions
 3. 📁 **Workspace created** — Identity, personality, and memory files auto-generated
 4. ⚙️ **Registered & configured** — Gateway config updated automatically
 5. ✅ **Verify & go live** — Restart, pair, done!
 
-No extra API keys needed — all agents share your existing model credentials.
+No extra model credentials needed — all agents share your existing setup.
 
 ## Manual Setup
 
@@ -44,7 +44,7 @@ You can also use the helper script directly:
 
 ## Tags
 
-`create-agent` · `new-agent` · `multi-agent` · `add-agent` · `bot-setup` · `telegram` · `discord` · `slack` · `feishu` · `whatsapp` · `signal`
+`new-agent` · `create-agent` · `multi-agent` · `add-agent` · `bot-setup`
 
 ## License
 
