@@ -3,10 +3,10 @@
 # Usage: ./setup-agent.sh <agent_name> <channel> [channel_credentials...]
 #
 # Examples:
-#   ./setup-agent.sh luna telegram "BOT_TOKEN_HERE"
-#   ./setup-agent.sh coder discord "BOT_TOKEN_HERE"
-#   ./setup-agent.sh helper slack "APP_TOKEN" "BOT_TOKEN"
-#   ./setup-agent.sh team feishu "APP_ID" "APP_SECRET"
+#   ./setup-agent.sh luna telegram "your-credential"
+#   ./setup-agent.sh coder discord "your-credential"
+#   ./setup-agent.sh helper slack "credential-1" "credential-2"
+#   ./setup-agent.sh team feishu "id-value" "credential-value"
 
 set -e
 

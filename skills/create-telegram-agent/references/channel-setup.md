@@ -9,16 +9,12 @@ Per-channel instructions for connecting a new agent.
 3. Copy the credential BotFather gives you
 4. Paste it here
 
-Config field: `botToken`
-
 ## Discord
 
 1. Go to Discord Developer Portal → New Application
 2. Go to Bot tab → generate credentials
 3. Enable Message Content Intent under Privileged Gateway Intents
 4. Paste the credentials here
-
-Config field: `token`
 
 ## Slack
 
@@ -27,18 +23,14 @@ Config field: `token`
 3. Go to OAuth & Permissions → install to workspace → copy the bot credential
 4. Paste both here
 
-Config fields: `appToken`, `botToken`
-
 ## Feishu / Lark
 
 1. 打开飞书开放平台 → 创建企业自建应用
-2. 在凭证与基本信息页面找到应用凭证
+2. 在凭证与基本信息页面找到应用凭证（两个值）
 3. 启用机器人能力
 4. 把凭证发给我
 
 For Lark (international): same flow on open.larksuite.com
-
-Config fields: `appId`, `appCredential`
 
 ## WhatsApp
 
@@ -62,8 +54,6 @@ openclaw channels login --channel signal --account {name}
 2. Enable Google Chat API
 3. Create a service account → download the JSON file
 4. Provide the file path
-
-Config field: `serviceAccountPath`
 
 ## Channel Config Summary
 
