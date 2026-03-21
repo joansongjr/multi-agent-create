@@ -1,9 +1,9 @@
 ---
-name: multi-agent-create
+name: new-agent
 description: Create new OpenClaw agents and connect them to messaging channels (Telegram, Discord, Slack, Feishu, WhatsApp, Signal, Google Chat). Includes workspace scaffolding and channel configuration guide.
 tags:
-  - create-agent
   - new-agent
+  - create-agent
   - multi-agent
   - add-agent
   - bot-setup
@@ -15,11 +15,11 @@ tags:
   - signal-bot
 ---
 
-# Multi-Agent Create
+# New Agent
 
 > **⚡ One-line install:**
 > ```bash
-> clawhub install multi-agent-create
+> clawhub install new-agent
 > ```
 
 Add a new AI agent to your OpenClaw gateway and connect it to any messaging channel.

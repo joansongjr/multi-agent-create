@@ -1,8 +1,8 @@
-# Multi-Agent Create
+# New Agent
 
 > **⚡ One-line install:**
 > ```bash
-> clawhub install multi-agent-create
+> clawhub install new-agent
 > ```
 
 Create a new OpenClaw agent and connect it to any messaging channel — with an interactive guided workflow.
